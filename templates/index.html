@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>UploadDesk — Path Traversal исправлено</title>
+<style>body{font-family:system-ui;margin:0;background:#f8f9fa}.container{max-width:900px;margin:0 auto;padding:20px}</style></head>
+<body><div class="container"><h1>UploadDesk — Path Traversal исправлено</h1>
+<p>Имя файла очищается через <code>Path(uploaded.name).name</code> и <code>get_valid_filename()</code>, поэтому <code>../../secret.txt</code> не сможет выйти за папку загрузок.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="file" name="f"><button>Загрузить</button></form>
+{% if message %}<p>{{ message }}</p>{% endif %}
+<h3>Загруженные файлы</h3><ul>{% for f in files %}<li>{{ f.filename }}</li>{% empty %}<li>Файлов пока нет.</li>{% endfor %}</ul>
+</div></body></html>
